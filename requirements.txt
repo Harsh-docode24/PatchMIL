@@ -1,0 +1,11 @@
+# Versions with which every fit, score and check of the paper was run (Python 3.12.3, Linux, one NVIDIA T1000 8 GB).
+# The demo and the model tests need only torch.  The scoring and the controls also need numpy, pandas, scipy and
+# scikit-learn.  mne is needed only to build the bags from the raw recordings; joblib only by the earlier-stage
+# script Jin_gap_check/clock_proof.py.
+torch==2.7.1          # the fits used the CUDA 12.8 build (2.7.1+cu128); the CPU build gives the same demo and tests
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+mne==1.12.1
+joblib

@@ -1,0 +1,282 @@
+{
+ "version": "v5",
+ "dataset": "mmn",
+ "created": "2026-11-17 18:36:36",
+ "conditions": [
+  "A_full",
+  "B_mean",
+  "C_attention",
+  "D_nophase",
+  "E_eegnet"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "fold_seed": 20261117,
+ "splits": {
+  "mmn": [
+   {
+    "split": "fold0",
+    "assessment": [
+     "sub-02",
+     "sub-06",
+     "sub-12",
+     "sub-18"
+    ],
+    "validation": [
+     "sub-01",
+     "sub-04",
+     "sub-05",
+     "sub-10"
+    ],
+    "train": [
+     "sub-03",
+     "sub-07",
+     "sub-08",
+     "sub-09",
+     "sub-11",
+     "sub-13",
+     "sub-14",
+     "sub-15",
+     "sub-16",
+     "sub-17",
+     "sub-19",
+     "sub-20",
+     "sub-21",
+     "sub-22"
+    ]
+   },
+   {
+    "split": "fold1",
+    "assessment": [
+     "sub-01",
+     "sub-04",
+     "sub-05",
+     "sub-10"
+    ],
+    "validation": [
+     "sub-08",
+     "sub-11",
+     "sub-13",
+     "sub-19"
+    ],
+    "train": [
+     "sub-02",
+     "sub-03",
+     "sub-06",
+     "sub-07",
+     "sub-09",
+     "sub-12",
+     "sub-14",
+     "sub-15",
+     "sub-16",
+     "sub-17",
+     "sub-18",
+     "sub-20",
+     "sub-21",
+     "sub-22"
+    ]
+   },
+   {
+    "split": "fold2",
+    "assessment": [
+     "sub-08",
+     "sub-11",
+     "sub-13",
+     "sub-19"
+    ],
+    "validation": [
+     "sub-03",
+     "sub-09",
+     "sub-14",
+     "sub-20"
+    ],
+    "train": [
+     "sub-01",
+     "sub-02",
+     "sub-04",
+     "sub-05",
+     "sub-06",
+     "sub-07",
+     "sub-10",
+     "sub-12",
+     "sub-15",
+     "sub-16",
+     "sub-17",
+     "sub-18",
+     "sub-21",
+     "sub-22"
+    ]
+   },
+   {
+    "split": "fold3",
+    "assessment": [
+     "sub-03",
+     "sub-09",
+     "sub-14",
+     "sub-20"
+    ],
+    "validation": [
+     "sub-07",
+     "sub-17",
+     "sub-21"
+    ],
+    "train": [
+     "sub-01",
+     "sub-02",
+     "sub-04",
+     "sub-05",
+     "sub-06",
+     "sub-08",
+     "sub-10",
+     "sub-11",
+     "sub-12",
+     "sub-13",
+     "sub-15",
+     "sub-16",
+     "sub-18",
+     "sub-19",
+     "sub-22"
+    ]
+   },
+   {
+    "split": "fold4",
+    "assessment": [
+     "sub-07",
+     "sub-17",
+     "sub-21"
+    ],
+    "validation": [
+     "sub-15",
+     "sub-16",
+     "sub-22"
+    ],
+    "train": [
+     "sub-01",
+     "sub-02",
+     "sub-03",
+     "sub-04",
+     "sub-05",
+     "sub-06",
+     "sub-08",
+     "sub-09",
+     "sub-10",
+     "sub-11",
+     "sub-12",
+     "sub-13",
+     "sub-14",
+     "sub-18",
+     "sub-19",
+     "sub-20"
+    ]
+   },
+   {
+    "split": "fold5",
+    "assessment": [
+     "sub-15",
+     "sub-16",
+     "sub-22"
+    ],
+    "validation": [
+     "sub-02",
+     "sub-06",
+     "sub-12",
+     "sub-18"
+    ],
+    "train": [
+     "sub-01",
+     "sub-03",
+     "sub-04",
+     "sub-05",
+     "sub-07",
+     "sub-08",
+     "sub-09",
+     "sub-10",
+     "sub-11",
+     "sub-13",
+     "sub-14",
+     "sub-17",
+     "sub-19",
+     "sub-20",
+     "sub-21"
+    ]
+   }
+  ]
+ },
+ "input": {
+  "mmn": {
+   "instances": 5,
+   "window_s_relative_to_target": [
+    -8.0,
+    2.0
+   ],
+   "instance_midpoints_s": [
+    -7.0,
+    -5.0,
+    -3.0,
+    -1.0,
+    1.0
+   ],
+   "sampling_rate_hz": 128,
+   "samples_per_instance": 256,
+   "patch_samples": 16,
+   "channels": 64,
+   "recordings": "auditory as, ac, ascr (run 001), sub-01..sub-22",
+   "cache": "cache/mmn_bags_v5 (raw BDF 1024 Hz -> average reference over unflagged channels -> zero-phase FIR low-pass 45 Hz -> 128 Hz -> linear detrend per instance)",
+   "normalisation": "channel-wise z-score over the bag",
+   "bags": 1496,
+   "change": 639,
+   "participants": 22
+  }
+ },
+ "target": "binary: change after a run of exactly 9 (1) versus the 10th stimulus of a run of >= 11 (0); identical preceding sequence structure",
+ "loss": "binary cross-entropy on the bag logit; every training participant carries the same total weight",
+ "schedule": {
+  "max_epochs": 40,
+  "early_stopping": null,
+  "selection_rule": "smoothed_validation_usual_auroc",
+  "first_eligible_epoch": 6,
+  "train_fit_epochs": [
+   5,
+   10,
+   20,
+   30,
+   40
+  ],
+  "selection_note": "centred 3-epoch running mean of the validation usual AUROC (inside participant x recording, >= 4 bags per class, mean over recordings then participants); ties -> earliest; no finite value -> last epoch"
+ },
+ "optim": {
+  "patchmil": {
+   "optimizer": "adamw",
+   "lr": 0.0005,
+   "weight_decay": 0.0001,
+   "microbatch": 16,
+   "accumulate": 1
+  },
+  "eegnet": {
+   "optimizer": "adam",
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "microbatch": 16,
+   "accumulate": 1
+  }
+ },
+ "precision": "float32",
+ "amp": false,
+ "eval_batch": 32,
+ "fits": {
+  "per_condition": 18,
+  "total": 90
+ },
+ "budget": {
+  "gpu_hours_cap": 20,
+  "measured_seconds_per_epoch_shared_gpu": {
+   "A_full": 11.2,
+   "E_eegnet": 5.2
+  }
+ },
+ "failure_rule": "a failed fit is recorded and tried once more without change; a second failure is final and the comparison is reported as incomplete; only an out-of-memory failure may be met by halving the microbatch and doubling accumulation (effective batch 16), recorded",
+ "stop_rule": "exactly these 90 fits; nothing is added, removed or retuned after any MMN assessment result is seen"
+}

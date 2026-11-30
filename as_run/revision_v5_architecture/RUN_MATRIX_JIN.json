@@ -1,0 +1,327 @@
+{
+ "version": "v5",
+ "dataset": "jin",
+ "created": "2026-11-17 18:15:15",
+ "conditions": [
+  "A_full",
+  "B_mean",
+  "C_attention",
+  "D_nophase",
+  "E_eegnet"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "fold_seed": 20261116,
+ "splits": {
+  "jin": [
+   {
+    "split": "fold0",
+    "assessment": [
+     "u11",
+     "u24",
+     "u25",
+     "u29",
+     "u8"
+    ],
+    "validation": [
+     "u1",
+     "u18",
+     "u22",
+     "u28",
+     "u3"
+    ],
+    "train": [
+     "u10",
+     "u12",
+     "u13",
+     "u14",
+     "u15",
+     "u16",
+     "u17",
+     "u19",
+     "u2",
+     "u20",
+     "u21",
+     "u23",
+     "u26+27",
+     "u30",
+     "u4",
+     "u5",
+     "u6",
+     "u7",
+     "u9"
+    ]
+   },
+   {
+    "split": "fold1",
+    "assessment": [
+     "u1",
+     "u18",
+     "u22",
+     "u28",
+     "u3"
+    ],
+    "validation": [
+     "u16",
+     "u23",
+     "u4",
+     "u5",
+     "u6"
+    ],
+    "train": [
+     "u10",
+     "u11",
+     "u12",
+     "u13",
+     "u14",
+     "u15",
+     "u17",
+     "u19",
+     "u2",
+     "u20",
+     "u21",
+     "u24",
+     "u25",
+     "u26+27",
+     "u29",
+     "u30",
+     "u7",
+     "u8",
+     "u9"
+    ]
+   },
+   {
+    "split": "fold2",
+    "assessment": [
+     "u16",
+     "u23",
+     "u4",
+     "u5",
+     "u6"
+    ],
+    "validation": [
+     "u2",
+     "u20",
+     "u21",
+     "u26+27",
+     "u30"
+    ],
+    "train": [
+     "u1",
+     "u10",
+     "u11",
+     "u12",
+     "u13",
+     "u14",
+     "u15",
+     "u17",
+     "u18",
+     "u19",
+     "u22",
+     "u24",
+     "u25",
+     "u28",
+     "u29",
+     "u3",
+     "u7",
+     "u8",
+     "u9"
+    ]
+   },
+   {
+    "split": "fold3",
+    "assessment": [
+     "u2",
+     "u20",
+     "u21",
+     "u26+27",
+     "u30"
+    ],
+    "validation": [
+     "u12",
+     "u15",
+     "u19",
+     "u7",
+     "u9"
+    ],
+    "train": [
+     "u1",
+     "u10",
+     "u11",
+     "u13",
+     "u14",
+     "u16",
+     "u17",
+     "u18",
+     "u22",
+     "u23",
+     "u24",
+     "u25",
+     "u28",
+     "u29",
+     "u3",
+     "u4",
+     "u5",
+     "u6",
+     "u8"
+    ]
+   },
+   {
+    "split": "fold4",
+    "assessment": [
+     "u12",
+     "u15",
+     "u19",
+     "u7",
+     "u9"
+    ],
+    "validation": [
+     "u10",
+     "u13",
+     "u14",
+     "u17"
+    ],
+    "train": [
+     "u1",
+     "u11",
+     "u16",
+     "u18",
+     "u2",
+     "u20",
+     "u21",
+     "u22",
+     "u23",
+     "u24",
+     "u25",
+     "u26+27",
+     "u28",
+     "u29",
+     "u3",
+     "u30",
+     "u4",
+     "u5",
+     "u6",
+     "u8"
+    ]
+   },
+   {
+    "split": "fold5",
+    "assessment": [
+     "u10",
+     "u13",
+     "u14",
+     "u17"
+    ],
+    "validation": [
+     "u11",
+     "u24",
+     "u25",
+     "u29",
+     "u8"
+    ],
+    "train": [
+     "u1",
+     "u12",
+     "u15",
+     "u16",
+     "u18",
+     "u19",
+     "u2",
+     "u20",
+     "u21",
+     "u22",
+     "u23",
+     "u26+27",
+     "u28",
+     "u3",
+     "u30",
+     "u4",
+     "u5",
+     "u6",
+     "u7",
+     "u9"
+    ]
+   }
+  ]
+ },
+ "input": {
+  "jin": {
+   "instances": 5,
+   "window_s_relative_to_t0": [
+    -11.0,
+    -1.0
+   ],
+   "instance_midpoints_s": [
+    -10.0,
+    -8.0,
+    -6.0,
+    -4.0,
+    -2.0
+   ],
+   "sampling_rate_hz": 128,
+   "samples_per_instance": 256,
+   "patch_samples": 16,
+   "channels": 128,
+   "cache": "revision_v3/cache/bags_v3 (raw BDF -> average reference over unflagged channels -> zero-phase FIR low-pass 45 Hz -> 128 Hz -> linear detrend per instance)",
+   "normalisation": "channel-wise z-score over the unmasked instances of the bag only",
+   "flagged_channels": "zeroed and masked (v2 per-probe flags)",
+   "instance_masks": "BAD_ptp marks of the group ICA pipeline (manifests/jin_instances_v5.csv)",
+   "exclusions": "no task stimulus in the window (1); every instance masked (7)",
+   "probes": 2416,
+   "mind_wandering": 974,
+   "identity_units": 29
+  }
+ },
+ "target": "binary: on task = content answers {1,2} (0), mind wandering = {3,5} (1); {4,6} excluded",
+ "loss": "binary cross-entropy on the bag logit; every training identity unit carries the same total weight",
+ "schedule": {
+  "max_epochs": 40,
+  "early_stopping": null,
+  "selection_rule": "smoothed_validation_usual_auroc",
+  "first_eligible_epoch": 6,
+  "train_fit_epochs": [
+   5,
+   10,
+   20,
+   30,
+   40
+  ],
+  "selection_note": "centred 3-epoch running mean of the validation usual AUROC (inside identity unit x task, >= 4 bags per class, mean over tasks then units); ties -> earliest; no finite value -> last epoch"
+ },
+ "optim": {
+  "patchmil": {
+   "optimizer": "adamw",
+   "lr": 0.0005,
+   "weight_decay": 0.0001,
+   "microbatch": 16,
+   "accumulate": 1
+  },
+  "eegnet": {
+   "optimizer": "adam",
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "microbatch": 16,
+   "accumulate": 1
+  }
+ },
+ "precision": "float32",
+ "amp": false,
+ "eval_batch": 32,
+ "fits": {
+  "per_condition": 18,
+  "total": 90
+ },
+ "budget": {
+  "gpu_hours_cap": 30,
+  "measured_seconds_per_epoch": {
+   "patchmil_family": 20.8,
+   "eegnet": 11.1,
+   "validation_inference_400_bags": 1.4
+  }
+ },
+ "failure_rule": "a failed fit is recorded and tried once more without change; a second failure is final and the comparison is reported as incomplete; only an out-of-memory failure may be met by halving the microbatch and doubling accumulation (effective batch 16), recorded",
+ "stop_rule": "exactly these 90 fits; nothing is added, removed or retuned after any Jin assessment result is seen"
+}
