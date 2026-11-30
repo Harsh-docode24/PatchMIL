@@ -55,8 +55,3 @@ change them to your own copy of the data.
 
 Versions used: Python 3.12, PyTorch 2.7.1, NumPy 2.2.6, pandas 2.3.3, SciPy 1.15.3, scikit-learn 1.7.2, MNE 1.12.1
 (`requirements.txt`).
-
-## Note on how the code was written
-
-The implementation, its comments and the analyses were produced with an AI assistant (Claude, Anthropic) working
-from the authors' design of the architecture, as stated in the paper's acknowledgment.
