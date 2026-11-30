@@ -60,8 +60,7 @@ all models share one batch order")
   follows from the order of the random draws alone.  D makes the same draws as A throughout, so D starts from A's
   complete initial state.  B has no aggregator weights; the attention pooling of C and the classifiers of B and
   C start from other values than A's classifier.  (Study record: ``ARCHITECTURE_FIDELITY.md``, corrections log of
-  18 Nov 2026; checked again on the CPU for 64 and 128 electrodes and seeds 0-2 when these comments were written
-  and reviewed.  Checks by AI assistants are not a human review.)  EEGNet (E) has a different encoder; it shares
+  18 Nov 2026; checked again on the CPU for 64 and 128 electrodes and seeds 0-2 using automated checks.)  EEGNet (E) has a different encoder; it shares
   the seed and the minibatch order only.
 * Minibatch order.  A separate NumPy generator, ``np.random.default_rng(seed)``, draws one permutation of the
   training bags per epoch and is used for nothing else.  The order therefore depends only on the seed and on the
